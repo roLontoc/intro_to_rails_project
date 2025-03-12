@@ -1,0 +1,2 @@
+class SongwriterName < ApplicationRecord
+end

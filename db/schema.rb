@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_12_202845) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_12_203029) do
   create_table "artists", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -47,6 +47,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_12_202845) do
     t.index ["songwriter_name_id"], name: "index_songwriters_on_songwriter_name_id"
   end
 
+  create_table "vinyl_genres", force: :cascade do |t|
+    t.integer "vinyl_id", null: false
+    t.integer "genre_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["genre_id"], name: "index_vinyl_genres_on_genre_id"
+    t.index ["vinyl_id"], name: "index_vinyl_genres_on_vinyl_id"
+  end
+
   create_table "vinyls", force: :cascade do |t|
     t.string "title"
     t.date "release_year"
@@ -60,5 +69,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_12_202845) do
   add_foreign_key "songs", "vinyls"
   add_foreign_key "songwriters", "songs"
   add_foreign_key "songwriters", "songwriter_names"
+  add_foreign_key "vinyl_genres", "genres"
+  add_foreign_key "vinyl_genres", "vinyls"
   add_foreign_key "vinyls", "artists"
 end

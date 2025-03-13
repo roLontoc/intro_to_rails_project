@@ -1,0 +1,8 @@
+<h1>Vinyl#index</h1>
+<p>Find me in app/views/vinyl/index.html.erb</p>
+
+<ul>
+  <% @vinyls.each do |vinyl| %>
+    <li><%= link_to vinyl.title, vinyl_path(vinyl) %></li>
+  <% end %>
+</ul>

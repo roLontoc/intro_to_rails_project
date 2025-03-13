@@ -1,0 +1,27 @@
+<h1>About My Intro To Rails Project</h1>
+
+<p>For this project I decided to make a website that showcases my collection of vinyl records.
+   You should be able to view it via the menu either by artist, album, or just the indvidual song.
+   Each song should also link to its lyrics so you can sing along to your favourite songs!
+</p>
+
+<h2>Data Sources</h2>
+<p>The data is sourced from csv files that I made in microsoft excel.
+   These files contain...</p>
+   <ul>
+    <li>the vinyl records</li>
+    <li>the artists</li>
+    <li>thegenres</li>
+    <li>the songs</li>
+    <li>the songwriters</li>
+   </ul>
+</p>
+
+<h2>ERD Diagram</h2>
+<%= image_tag "ERD.png" %>
+<p>As displayed in the above erd I have 7 tables to store the data for this project.
+   There is two many to many relationships that I have resolved with join tables. The
+   many to many between Vinyl and Genre has been resolved with the Vinyl_Genre table and
+   the songwriter_name and song one is solved with the songwriter table (which I should have
+   named songwriter credits now looking back at it.)
+</p>

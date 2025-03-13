@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "song/index"
+  get "song/show"
   get "artists/index"
   get "artists/show"
   get "pages/about", to: "pages#about"

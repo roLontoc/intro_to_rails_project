@@ -1,4 +1,22 @@
 <h1><%= @artist.name %></h1>
 
-<h1>Artists#show</h1>
-<p>Find me in app/views/artists/show.html.erb</p>
+<h2>Vinyls (Albums)</h2>
+<ul>
+  <% @vinyls.each do |vinyl| %>
+    <li>
+      <%= link_to vinyl.title, vinyl_path(vinyl) %>
+
+      <h3>Songs on <%= vinyl.title %></h3>
+      <% if vinyl.songs.any? %>
+        <ul>
+          <% vinyl.songs.each do |song| %>
+            <li><%= link_to song.title, song_path(song) %></li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p>No songs found for this album.</p>
+      <% end %>
+      <br>
+    </li>
+  <% end %>
+</ul>

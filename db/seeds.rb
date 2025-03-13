@@ -1,5 +1,8 @@
 require "csv"
 
+Songwriter.delete_all
+ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'songwriters'")
+
 VinylGenre.delete_all
 ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'vinyl_genres'")
 
@@ -90,7 +93,7 @@ songWrittersNames.each do |songWrittersName|
 end
 
 
-
+# VINYL GENRES
 vinylGenreFile = Rails.root.join('db/vinyl_genre.csv')
 
 vinylGenreCSV = File.read(vinylGenreFile)
@@ -104,6 +107,21 @@ vinylGenres.each do |vinylGenre|
   )
 end
 
+# SONGWRITERS
+songwriterFile = Rails.root.join('db/songwriter.csv')
+
+songwriterCSV = File.read(songwriterFile)
+
+songwriters = CSV.parse(songwriterCSV, headers: true)
+
+songwriters.each do |songwriter|
+    new_songwriter = Songwriter.create(
+    song_id: songwriter["song_id"],
+    songwriter_name_id: songwriter["songwriter_id"]
+  )
+end
+
+
 
 
 
@@ -115,3 +133,4 @@ puts "There are #{Vinyl.count} Vinyls."
 puts "There are #{SongwriterName.count} Songwriters."
 puts "There are #{Song.count} Songs."
 puts "There are #{VinylGenre.count} Vinyl Genres."
+puts "There are #{Songwriter.count} Songwriter Credits."

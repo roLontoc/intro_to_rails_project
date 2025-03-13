@@ -1,5 +1,8 @@
 require "csv"
 
+VinylGenre.delete_all
+ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'vinyl_genres'")
+
 Song.delete_all
 ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'songs'")
 
@@ -111,3 +114,4 @@ puts "There are #{Genre.count} Genres."
 puts "There are #{Vinyl.count} Vinyls."
 puts "There are #{SongwriterName.count} Songwriters."
 puts "There are #{Song.count} Songs."
+puts "There are #{VinylGenre.count} Vinyl Genres."

@@ -1,10 +1,12 @@
 require "csv"
 
-Artist.delete_all
-ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'artists'") # makes the id go back to 1
+SO
 
 Vinyl.delete_all
 ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'vinyls'")
+
+Artist.delete_all
+ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'artists'") # makes the id go back to 1
 
 Genre.delete_all
 ActiveRecord::Base.connection.execute("DELETE FROM sqlite_sequence WHERE name = 'genres'")

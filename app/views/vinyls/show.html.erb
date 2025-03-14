@@ -1,4 +1,4 @@
-<h1>Vinyls</h1>
+<h1><%= @vinyl.title %></h1>
 
 <p>Artist: <%= link_to @vinyl.artist.name, artist_path(@vinyl.artist) %></p>
 <p>Release Year: <%= @vinyl.release_year %></p>

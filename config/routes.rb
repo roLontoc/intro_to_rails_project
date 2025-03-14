@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "search/Results"
   get "genres/index"
   get "genres/show"
   get "vinyl/index"
@@ -7,10 +8,12 @@ Rails.application.routes.draw do
   get "song/show"
   get "artists/index"
   get "artists/show"
+  get "/search", to: "search#results", as: "search"
   get "pages/about", to: "pages#about"
   resources :artists
   resources :songs
   resources :vinyls
+  resources :genres
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

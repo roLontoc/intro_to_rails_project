@@ -2,7 +2,10 @@
 
 <p>For this project I decided to make a website that showcases my collection of vinyl records.
    You should be able to view it via the menu either by artist, album, or just the indvidual song.
-   Each song should also link to its lyrics so you can sing along to your favourite songs!
+   Each song should also link to its lyrics so you can sing along to your favourite songs! . To do
+   this, I will need to use csv files to pull the data from. These csv files will contain all the record’s
+   information like titles, artists, songs, and songwriters. Along with some additional information such
+   as album genres, condition, and release date.
 </p>
 
 <h2>Data Sources</h2>
@@ -11,7 +14,7 @@
    <ul>
     <li>the vinyl records</li>
     <li>the artists</li>
-    <li>thegenres</li>
+    <li>the genres</li>
     <li>the songs</li>
     <li>the songwriters</li>
    </ul>
@@ -19,9 +22,15 @@
 
 <h2>ERD Diagram</h2>
 <%= image_tag "ERD.png" %>
-<p>As displayed in the above erd I have 7 tables to store the data for this project.
-   There is two many to many relationships that I have resolved with join tables. The
-   many to many between Vinyl and Genre has been resolved with the Vinyl_Genre table and
-   the songwriter_name and song one is solved with the songwriter table (which I should have
-   named songwriter credits now looking back at it.)
+<p>As displayed in the above erd there will be four main tables: vinyl, genre, artist,
+  and song, and two join tables. These will house the above-mentioned information. Vinyl
+  will represent a physical vinyl record with columns of vinyl_id, title, release_year,
+  condition, genre_id, and artist_id. Genre will represent the musical genre of each vinyl with
+  columns of genre_id and name. Artist will represent which musical artist the album belongs to
+  with columns artist_id which will also act as a foreign key for the Vinyl table and name. And
+  Lastly Song will represent each song that appears on the vinyl records with columns of song_id,
+  title, lyrics, and vinyl_id which will be used to determine which album the song belongs to.
+  These four tables will be populated by four corresponding csv files. Songwriter and Vinyl_Genres
+  will be made to get rid of the many to many relationships. An album can have many genres and many genres
+  can be on many albums. A song can have many writers, and many writers can appear on many songs.
 </p>

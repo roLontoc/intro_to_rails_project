@@ -1,0 +1,12 @@
+<h1><%= @song.title %></h1>
+<p>Lyrics: <%= @song.lyrics %></p>
+<p>Artist: <%= link_to @song.vinyl.artist.name, artist_path(@song.vinyl.artist) %>
+<p>Album: <%= link_to @song.vinyl.title, vinyl_path(@song.vinyl) %></p>
+<h2>Songwriters</h2>
+<ul>
+  <% @songwriters.each do |songwriter| %>
+    <li><%= songwriter.songwriter_name.name %></li>
+  <% end %>
+</ul>
+
+

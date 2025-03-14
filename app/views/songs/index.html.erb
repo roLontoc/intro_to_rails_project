@@ -1,0 +1,7 @@
+<h1>Songs</h1>
+<p>All the songs on every single vinyl record I own in no paticular order rn</p>
+<ul>
+  <% @songs.each do |song| %>
+    <li><%= link_to song.title, song_path(song) %></li>
+  <% end %>
+</ul>

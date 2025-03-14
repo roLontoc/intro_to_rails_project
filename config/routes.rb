@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "genres/index"
+  get "genres/show"
   get "vinyl/index"
   get "vinyl/show"
   get "song/index"
